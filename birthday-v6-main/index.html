@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Wish for My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+<body>
+    <div id="particles-js"></div>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    <div class="petals" id="petalsContainer"></div>
+    
+    
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress" id="progressBar"></div>
+        </div>
+
+        <!-- Step 1: Greeting -->
+        <div class="step" id="step1">
+            <div class="opening-box">
+                <div class="opening-header">
+                    <div class="sparkle-left">✨</div>
+                    <h1>🎉 Happy Birthday, My Love! 🎉</h1>
+                    <div class="sparkle-right">✨</div>
+                </div>
+                
+                <div class="opening-content">
+                    <div class="welcome-image">
+                        <img src="https://png.pngtree.com/png-vector/20250422/ourmid/pngtree-cute-girl-holding-birthday-cake-smiling-cheerfully-png-image_16067658.png" alt="Birthday Celebration">
+                        <div class="image-decoration">💕</div>
+                    </div>
+                    
+                    <div class="welcome-message">
+                        <p class="message-line">💖 I've created something magical just for you 💖</p>
+                        <p class="message-line">✨ A special journey filled with love, dreams, and beautiful moments ✨</p>
+                        <p class="message-question">🌟 Are you ready to begin this enchanting adventure? 🌟</p>
+                    </div>
+                    
+                    <button class="btn opening-btn" onclick="nextStep()">
+                        <span class="btn-icon">🎁</span>
+                        Open Your Gift
+                        <span class="btn-icon">🎁</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Name Input -->
+        <div class="step" id="step2">
+            <div class="name-input-box">
+                <div class="heart-top-left">💖</div>
+                <div class="heart-top-right">💕</div>
+                
+                <div class="name-header">
+                    <div class="decorative-line"></div>
+                    <h2>💝 Let's Make This Personal 💝</h2>
+                    <div class="decorative-line"></div>
+                </div>
+                
+                <div class="name-content">
+                    <div class="name-question">
+                        <span class="question-icon">✨</span>
+                        <p>What's the name of the most beautiful birthday girl in the world?</p>
+                        <span class="question-icon">✨</span>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <div class="input-decoration-left"></div>
+                        <input type="text" class="name-input" id="nameInput" placeholder="💖 Enter your beautiful name 💖">
+                        <div class="input-decoration-right"></div>
+                    </div>
+                    
+                    <div class="name-hint">
+                        <p>🌟 Your name will make this journey even more special 🌟</p>
+                    </div>
+                    
+                    <button class="btn name-btn" onclick="saveName()">
+                        <span class="btn-heart">💝</span>
+                        Continue Our Journey
+                        <span class="btn-heart">💝</span>
+                    </button>
+                </div>
+                
+                <div class="heart-bottom-left">💕</div>
+                <div class="heart-bottom-right">💖</div>
+            </div>
+        </div>
+
+        <!-- Step 3: Heart Animation -->
+        <div class="step" id="step3">
+            <div class="heart-interaction-box">
+                <div class="heart-box-header">
+                    <div class="heart-decoration-left">💖</div>
+                    <h2>For You, <span id="displayName">My Love</span> 💝</h2>
+                    <div class="heart-decoration-right">💖</div>
+                </div>
+                
+                <div class="heart-box-content">
+                    <div class="heart-instruction">
+                        <p>💕 Click on the heart to feel my love for you! 💕</p>
+                    </div>
+                    
+                    <div class="heart-container">
+                        <div class="heart-wrapper">
+                            <!-- <div class="floating-heart-small heart-float-1">💖</div>
+                            <div class="floating-heart-small heart-float-2">💕</div>
+                            <div class="floating-heart-small heart-float-3">💗</div> -->
+                            <div class="heart" id="interactiveHeart" onclick="createHearts()"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="heartMessage" class="heart-message-box">
+                        <div class="message-icon">💌</div>
+                        <p>Every beat of my heart whispers your name, <span id="heartName">my love</span> 💟</p>
+                        <div class="message-icon">💌</div>
+                    </div>
+                    
+                    <button class="btn heart-btn" onclick="nextStep()">
+                        <span class="heart-btn-icon">💝</span>
+                        Continue to Your Message
+                        <span class="heart-btn-icon">💝</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Birthday Message -->
+        <div class="step" id="step4">
+            <div class="message-page-box">
+                <div class="message-page-header">
+                    <div class="message-decoration-left">💌</div>
+                    <h2>💝 My Special Message For You 💝</h2>
+                    <div class="message-decoration-right">💌</div>
+                </div>
+                
+                <div class="message-page-content">
+                    <div class="photo-container">
+                        <div class="photo-decoration-top">✨</div>
+                        <div class="photo-frame">
+                            <!-- Replace with your image path -->
+                            <img src="https://medias.artmajeur.com/standard/17262319_a-cutel-european-girl-full-bodycartoon-style-illustration-drawn-with-posca-markers-pretty-face-586679414-1.jpg?v=1738402496" alt="Beautiful You">
+                        </div>
+                        <div class="photo-decoration-bottom">✨</div>
+                    </div>
+                    
+                    <div class="typed-message-container">
+                        <div class="message-label">
+                            <span class="label-icon">💕</span>
+                            <span>My Heart Speaks...</span>
+                            <span class="label-icon">💕</span>
+                        </div>
+                        <div id="typedMessage" class="message-box typing-box">
+                            <p class="typing-effect" id="typingText"></p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn message-page-btn" onclick="nextStep()">
+                        <span class="btn-star">⭐</span>
+                        See Your Surprise
+                        <span class="btn-star">⭐</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5: Dreams & Wishes -->
+        <div class="step" id="step5">
+            <h2>💖 Dreams I Have For Us 💖</h2>
+            <p>Even though we haven't made these memories yet, my heart is already full of dreams about us...</p>
+            <!-- <div class="memory-container">
+                <div class="polaroid">
+                    <img src="https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dream 1">
+                    <div class="polaroid-caption">🌹 Our First Date</div>
+                </div>
+                <div class="polaroid">
+                    <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dream 2">
+                    <div class="polaroid-caption">☀️ Sunny Days Together</div>
+                </div>
+                <div class="polaroid">
+                    <img src="https://images.unsplash.com/photo-1518481612222-68bbe828ecd1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dream 3">
+                    <div class="polaroid-caption">🌙 Late Night Talks</div>
+                </div>
+                <div class="polaroid">
+                    <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Dream 4">
+                    <div class="polaroid-caption">🎬 Movie Nights</div>
+                </div>
+               
+            </div> -->
+            <div class="dreams-message">
+                <p>✨ I can't wait to create beautiful memories with you ✨</p>
+                <p>💕 Every moment with you will be special to me 💕</p>
+            </div>
+            <button class="btn" onclick="nextStep()">Your Final Surprise</button>
+        </div>
+
+        <!-- Step 6: Final Wish -->
+        <div class="step" id="step6">
+            <div class="romantic-box">
+                <div class="romantic-box-header">
+                    <h1>🎉 Happy Birthday, <span id="finalName">My Love 💖</span>! 🎂</h1>
+                </div>
+                
+                <div class="romantic-box-content">
+                    <p>💖 My dearest, on your special day, I wish for you to experience boundless happiness, pure joy, and laughter that echoes in my heart forever 💖</p>
+                    <p>✨ You are not just a part of my world, you ARE my world. Every breath I take, every beat of my heart whispers your name ✨</p>
+                
+                    <p>🌙 Even though we're apart right now, know that every second I'm thinking of you, dreaming of the day when I'll finally hold you close, whisper <b> "Happy Birthday"</b> in your ear, and celebrate YOU, the most beautiful soul I've ever known 🥰</p>
+                
+                    <p>💕 Your smile is my sunshine, your voice is my favorite melody, and your presence makes everything perfect. I fall in love with you more every single day 💕</p>
+                    
+                    <p>🦋 This birthday marks another year of your beautiful existence, and I'm so grateful that you exist. You've changed my world in ways I never imagined possible 🦋</p>
+                
+                    <p>💌 With every ounce of my being, with all the love my heart can hold, and with dreams of forever... 💫</p>
+                
+                    <div class="signature">Forever yours, with all my heart 💋❤️</div>
+                </div>
+            </div>
+        
+            <!-- <div class="social-share">
+                <div class="social-icon" onclick="shareOnSocial('facebook')" title="Share on Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </div>
+                <div class="social-icon" onclick="shareOnSocial('twitter')" title="Share on Twitter">
+                    <i class="fab fa-twitter"></i>
+                </div>
+                <div class="social-icon" onclick="shareOnSocial('whatsapp')" title="Share on WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+            </div> -->
+        </div>
+        
+    </div>
+    
+    <!-- Audio Player -->
+    <audio id="backgroundAudio" loop>
+        <!-- Replace with your audio file path -->
+        <source src="song.mp3" type="audio/mpeg">
+        <source src="song.mp3" type="audio/ogg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <!-- Audio Control Button -->
+    <div class="audio-control" id="audioControl" onclick="toggleAudio()">
+        <i class="fas fa-music" id="audioIcon"></i>
+    </div>
+    
+  <script src="script.js"></script>
+</body>
+</html>
